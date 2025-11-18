@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Salud 360 — Donde tu salud nos importa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <!-- Corregir ruta del logo -->
+    <div class="brand">
+      <img src="./logo_cruz_verde.svg" alt="Salud 360" class="logo-img" />
+      Salud 360
+    </div>
+    <nav class="topnav">
+      <input id="search" placeholder="Buscar productos..." />
+      <button id="btnSearch">Buscar</button>
+      <button id="btnCart" class="icon">🛒 Carrito (<span id="cartCount">0</span>)</button>
+      <button id="btnDarkMode" class="icon" title="Modo oscuro">🌙</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Banner Publicitario Superior -->
+    <section class="ad-banner">
+      <div class="ad-content">
+        <h3>¡Promoción Especial!</h3>
+        <p>20% descuento en Vitaminas y Suplementos. Válido hasta fin de mes.</p>
+        <button class="ad-btn">Comprar ahora</button>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Donde tu salud nos importa</h1>
+      <p>Medicamentos de calidad • Envío rápido • Retiro en tienda • Promociones diarias</p>
+    </section>
+
+    <!-- Categorías -->
+    <section class="categories-section">
+      <h2>Categorías de Medicamentos</h2>
+      <div class="categories-grid">
+        <button class="category-btn" data-category="all">Todos</button>
+        <button class="category-btn" data-category="analgesicos">Analgésicos</button>
+        <button class="category-btn" data-category="vitaminas">Vitaminas</button>
+        <button class="category-btn" data-category="bebes">Para Bebés</button>
+        <button class="category-btn" data-category="otro">Otros</button>
+      </div>
+    </section>
+
+    <!-- Espacio de Publicidad Lateral (Sidebar) -->
+    <div class="main-with-sidebar">
+      <div class="main-content">
+        <!-- Productos -->
+        <section id="productos" class="productos">
+          <h2>Medicamentos y Productos</h2>
+          <!-- Added special offers button and section -->
+          <div style="display: flex; gap: 12px; margin-bottom: 20px;">
+            <button id="btnViewOffers" class="btn-offers">Ver ofertas especiales</button>
+            <button id="btnHideOffers" class="btn-offers" style="display: none;">Ocultar ofertas</button>
+          </div>
+          <div id="productList" class="grid"></div>
+          <!-- Added special offers products section -->
+          <div id="offersSection" class="offers-section hidden">
+            <h3 style="color: var(--accent); text-align: center; margin-bottom: 20px;">🔥 Productos en Oferta 🔥</h3>
+            <div id="offersList" class="grid"></div>
+          </div>
+        </section>
+
+        <!-- Banner Publicitario Intermedio -->
+        <section class="ad-banner ad-banner-inline">
+          <div class="ad-content">
+            <h3>Consulta Médica Gratuita</h3>
+            <p>Habla con nuestros farmacéuticos calificados</p>
+            <button id="btnAgendar" class="ad-btn">Agendar cita</button>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar Derecho -->
+      <aside class="sidebar">
+        <div class="ad-box">
+          <h4>Entrega Rápida</h4>
+          <p class="ad-text">Recibe tus medicinas en 2 horas</p>
+          <!-- Updated image path to Entrega rapida.png -->
+          <img src="./Entrega rapida.png" alt="Entrega rápida" class="ad-image" />
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div>© Salud 360 — Tu farmacia de confianza</div>
+    <div>Contacto: +593 978966836 | info@salud360.com</div>
+  </footer>
+
+  <!-- Carrito -->
+  <aside id="cartDrawer" class="drawer hidden">
+    <h3>Tu carrito</h3>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <strong>Total: $<span id="cartTotal">0.00</span></strong>
+      <button id="checkout">Finalizar compra (simulado)</button>
+    </div>
+  </aside>
+
+  <!-- Chatbot -->
+  <div id="chatbot" class="chatbot">
+    <div class="chatbot-header">
+      <h4>💬 Asesor de Salud</h4>
+      <button id="toggleChat" class="close-btn">−</button>
+    </div>
+    <div id="chatMessages" class="chat-messages">
+      <div class="chat-message bot">
+        <p>¡Hola! 👋 Soy tu asesor de salud. ¿Qué medicamento buscas hoy?</p>
+      </div>
+    </div>
+    <div class="chat-input-area">
+      <input id="chatInput" type="text" placeholder="Escribe aquí..." />
+      <button id="chatSend">Enviar</button>
+    </div>
+  </div>
+
+  <!-- Toggle Chat Button -->
+  <button id="chatToggle" class="chat-toggle">💬</button>
+
+  <!-- Modal de Agendamiento de Cita -->
+  <div id="appointmentModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Agendar Cita Médica</h3>
+        <button id="closeModal" class="modal-close">✕</button>
+      </div>
+      <form id="appointmentForm" class="form-grid">
+        <div class="form-group">
+          <label for="firstName">Nombres *</label>
+          <input type="text" id="firstName" name="firstName" required />
+        </div>
+        <div class="form-group">
+          <label for="lastName">Apellidos *</label>
+          <input type="text" id="lastName" name="lastName" required />
+        </div>
+        <div class="form-group">
+          <label for="age">Edad *</label>
+          <input type="number" id="age" name="age" min="1" max="120" required />
+        </div>
+        <div class="form-group">
+          <label for="idNumber">Número de Identificación *</label>
+          <input type="text" id="idNumber" name="idNumber" required />
+        </div>
+        <div class="form-group">
+          <label for="email">Correo Electrónico *</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        <div class="form-group">
+          <label for="phone">Número de Teléfono *</label>
+          <input type="tel" id="phone" name="phone" required />
+        </div>
+        <button type="submit" class="btn-submit">Confirmar Cita</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
